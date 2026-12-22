@@ -1,0 +1,116 @@
+@font-face { font-family: Ruslan; src: url(vendor/fonts/RuslanDisplay.ttf) format('truetype'); font-display: block; }
+@font-face { font-family: Golos; font-weight: 400; font-display: block; src: url(vendor/fonts/golos-text-cyrillic-400-normal.woff2) format('woff2'); unicode-range: U+0400-04FF; }
+@font-face { font-family: Golos; font-weight: 500; font-display: block; src: url(vendor/fonts/golos-text-cyrillic-500-normal.woff2) format('woff2'); unicode-range: U+0400-04FF; }
+@font-face { font-family: Golos; font-weight: 600; font-display: block; src: url(vendor/fonts/golos-text-cyrillic-600-normal.woff2) format('woff2'); unicode-range: U+0400-04FF; }
+@font-face { font-family: Golos; font-weight: 700; font-display: block; src: url(vendor/fonts/golos-text-cyrillic-700-normal.woff2) format('woff2'); unicode-range: U+0400-04FF; }
+@font-face { font-family: Golos; font-weight: 400 500; font-display: block; src: url(vendor/fonts/golos-text-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2116, U+20BD; }
+@font-face { font-family: Golos; font-weight: 600 700; font-display: block; src: url(vendor/fonts/golos-text-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2116, U+20BD; }
+
+:root {
+  --linen: #fbf8f3;
+  --paper: #ffffff;
+  --red: #b3261e;
+  --red-dark: #7a1712;
+  --ink: #2a1a17;
+  --ink-2: #6f5a55;
+  --ink-3: #9b8681;
+  --line: #eadfd9;
+  --fill: #f6efea;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 15px/1.4 Golos, system-ui, sans-serif; color: var(--ink); background: var(--linen); overflow: hidden; }
+#map { position: absolute; inset: 0; }
+button { font: inherit; color: inherit; }
+
+/* загрузка: всё появляется разом */
+#splash { position: fixed; inset: 0; display: grid; place-items: center; background: var(--linen); z-index: 20; transition: opacity .5s; }
+#splash span { width: 180px; height: 26px; background: url(ornament.svg) repeat-x center / auto 26px; animation: stitch 1.2s linear infinite; }
+@keyframes stitch { to { background-position-x: 96px; } }
+body:not(.loading) #splash { opacity: 0; pointer-events: none; }
+body.loading .card { opacity: 0; }
+.card { transition: opacity .5s; }
+
+/* карточки: белое полотно с вышитой полосой сверху */
+.card { position: absolute; z-index: 5; background: var(--paper); border-radius: 4px; box-shadow: 0 10px 40px rgba(90, 30, 20, .14), 0 0 0 1px var(--line); overflow: hidden; display: flex; flex-direction: column; }
+.band { flex: none; height: 30px; background: url(ornament.svg) repeat-x center / auto 30px, var(--paper); border-bottom: 1px solid var(--line); }
+.inner { padding: 20px 24px 22px; overflow-y: auto; scrollbar-width: thin; }
+#panel { top: 20px; left: 20px; width: 360px; max-height: calc(100% - 40px); }
+#card[hidden] { display: none; }
+#card { top: 20px; right: 20px; width: 330px; max-height: calc(100% - 40px); }
+
+h1, h2 { font-family: Ruslan, Golos, serif; font-weight: 400; color: var(--red); margin: 0; letter-spacing: .01em; }
+h1 { font-size: 34px; line-height: 1.05; }
+h2 { font-size: 26px; line-height: 1.1; padding-right: 24px; }
+h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin: 18px 0 8px; }
+.sub { color: var(--ink-2); margin: 6px 0 0; font-size: 14px; }
+
+.hero { display: flex; gap: 18px; align-items: flex-end; margin: 18px 0 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+.hero b { display: block; font-size: 38px; font-weight: 700; line-height: 1; color: var(--red-dark); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hero span { display: block; color: var(--ink-2); font-size: 12.5px; margin-top: 4px; }
+.heroAlt b { font-size: 24px; color: var(--ink); }
+
+.seg { display: flex; gap: 0; border: 1.5px solid var(--red); border-radius: 3px; overflow: hidden; }
+.seg button { flex: 1 1 auto; border: 0; background: var(--paper); padding: 8px 6px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--red); }
+.seg button + button { border-left: 1.5px solid var(--red); }
+.seg button:hover { background: #fbeeea; }
+.seg button.on { background: var(--red); color: #fff; }
+.seg.small button { font-size: 13px; padding: 6px 4px; }
+
+.months { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; }
+#play { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--red); background: var(--paper); cursor: pointer; display: grid; place-items: center; padding: 0; }
+#play svg { width: 12px; height: 12px; fill: var(--red); }
+#play .pa, #play.on .pl { display: none; } #play.on .pa { display: inline; }
+#month { flex: 1; accent-color: var(--red); }
+#mLbl { flex: none; width: 104px; text-align: right; font-weight: 600; font-size: 14px; }
+
+details > summary { cursor: pointer; color: var(--ink-2); font-size: 13px; list-style: none; margin-top: 12px; }
+details > summary::before { content: '+ '; color: var(--red); font-weight: 700; }
+details[open] > summary::before { content: '− '; }
+.recipe .seg { margin-top: 8px; }
+.chk { display: inline-flex; gap: 6px; align-items: center; margin: 8px 14px 0 0; font-size: 14px; cursor: pointer; }
+.chk input { accent-color: var(--red); }
+
+.tops { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tops ol { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+.tops li { counter-increment: t; display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 13.5px; padding: 3px 4px; margin: 0 -4px; border-radius: 3px; cursor: pointer; }
+.tops li:hover { background: var(--fill); }
+.tops li b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.legend { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.legend i { flex: 1; height: 10px; border-radius: 2px; background: linear-gradient(90deg, #f7d9d4, #eeb0a6, #e07f72, #c94b3f, #a32a20, #6e1410); }
+.legCap { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.about p { font-size: 12.5px; color: var(--ink-2); margin: 8px 0 0; }
+
+/* карточка города */
+.x { position: absolute; top: 40px; right: 12px; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--ink-3); cursor: pointer; }
+#card .inner { position: relative; }
+.big { margin-top: 14px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.big b { font-size: 40px; font-weight: 700; color: var(--red-dark); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.big span { color: var(--ink-2); font-size: 13px; }
+.potsLine { margin: 6px 0 0; font-size: 14px; color: var(--ink); }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { display: grid; grid-template-columns: 92px 1fr 58px; align-items: center; gap: 8px; font-size: 13px; padding: 2px 0; }
+.items li i { height: 8px; background: var(--red); border-radius: 0 2px 2px 0; display: block; }
+.items li span:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.line { margin: 0; }
+.line svg { display: block; width: 100%; overflow: visible; }
+.line text { font: 11px Golos, sans-serif; fill: var(--ink-3); }
+
+#tip { position: fixed; z-index: 30; pointer-events: none; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(90,30,20,.15);
+  border-radius: 3px; padding: 7px 10px; font-size: 13px; max-width: 240px; opacity: 0; transition: opacity .12s; }
+#tip.on { opacity: 1; }
+#tip b { font-weight: 600; }
+#tip .m { color: var(--ink-2); }
+
+.maplibregl-ctrl-attrib { background: rgba(251,248,243,.8) !important; font-size: 11px; }
+.maplibregl-ctrl-group { border-radius: 3px !important; box-shadow: 0 0 0 1px var(--line) !important; }
+
+@media (max-width: 760px) {
+  #panel { top: auto; bottom: 0; left: 0; width: 100%; max-height: 48vh; border-radius: 4px 4px 0 0; }
+  /* на телефоне карточка города встаёт на место нижней панели, верх экрана остаётся под карту */
+  #card { top: auto; bottom: 0; right: 0; left: 0; width: 100%; max-height: 52vh; border-radius: 4px 4px 0 0; }
+  body.has-card #panel { display: none; }
+  h1 { font-size: 26px; }
+  .hero b { font-size: 30px; }
+}
