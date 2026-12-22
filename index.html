@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сколько стоит борщ — цены на борщ в городах России, 2022–2025</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="data/borsch.json" as="fetch" crossorigin>
+<link rel="preload" href="basemap/style.json" as="fetch" crossorigin>
+</head>
+<body class="loading">
+<div id="map" aria-label="Карта цен на борщ"></div>
+<div id="splash"><span></span></div>
+
+<aside id="panel" class="card">
+  <div class="band" aria-hidden="true"></div>
+  <div class="inner">
+    <h1>Сколько стоит борщ</h1>
+    <p class="sub">Кастрюля борща на 6 тарелок по ценам Росстата в <span id="nCities">—</span> городах России</p>
+
+    <div class="hero">
+      <div><b id="heroPrice">—</b><span id="heroCap">в среднем по России</span></div>
+      <div class="heroAlt"><b id="heroPots">—</b><span>кастрюль на среднюю зарплату</span></div>
+    </div>
+
+    <div class="months">
+      <button id="play" aria-label="Проиграть по месяцам"><svg viewBox="0 0 16 16"><path class="pl" d="M5 3l8 5-8 5z"/><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+      <input id="month" type="range" min="0" max="47" value="47" aria-label="Месяц">
+      <output id="mLbl">—</output>
+    </div>
+
+    <details class="recipe" open>
+      <summary>Рецепт</summary>
+      <div class="seg small" id="meat" role="radiogroup" aria-label="Мясо">
+        <button data-v="beef" class="on">Говядина</button>
+        <button data-v="pork">Свинина</button>
+        <button data-v="chicken">Курица</button>
+        <button data-v="none">Постный</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="sourcream" checked> со сметаной</label>
+      <label class="chk"><input type="checkbox" id="bread"> с ржаным хлебом</label>
+    </details>
+
+    <div class="tops">
+      <div><h3>Дороже всего</h3><ol id="topHi"></ol></div>
+      <div><h3>Дешевле всего</h3><ol id="topLo"></ol></div>
+    </div>
+
+    <div class="legend"><span id="legLo">—</span><i></i><span id="legHi">—</span></div>
+    <p class="legCap" id="legCap">Чем темнее, тем дороже кастрюля борща</p>
+
+    <details class="about">
+      <summary>О данных</summary>
+      <p>Цены — Росстат, «Средние потребительские цены на товары и услуги по субъектам РФ и обследуемым городам», январь 2022 — декабрь 2025, на конец месяца.
+      Зарплаты — Росстат, среднемесячная начисленная зарплата по регионам за 2022–2025 годы (через statbase.ru).</p>
+      <p>Кастрюля на 6 тарелок: мясо на кости 0,5 кг (курица 0,6 кг), картофель 0,4 кг, капуста 0,3 кг, свёкла 0,3 кг, морковь и лук по 0,15 кг, томатные консервы 0,1 кг, зелень 30 г, чеснок 20 г, сметана 0,2 кг, хлеб 0,3 кг. Соль, масло и специи не учитываются.</p>
+      <p>Если в каком-то городе нет цены продукта за месяц, берётся цена по его региону. «Кастрюль на зарплату» — средняя месячная зарплата региона за тот же год, делённая на цену кастрюли.</p>
+    </details>
+  </div>
+</aside>
+
+<section id="card" class="card" hidden>
+  <div class="band" aria-hidden="true"></div>
+  <div class="inner">
+    <button class="x" id="cardClose" aria-label="Закрыть">×</button>
+    <h2 id="cName">—</h2>
+    <p class="sub" id="cRegion">—</p>
+    <div class="big"><b id="cPrice">—</b><span id="cRank">—</span></div>
+    <p class="potsLine" id="cPots"></p>
+    <h3>Из чего цена</h3>
+    <ul id="cItems" class="items"></ul>
+    <h3>Как менялась цена кастрюли</h3>
+    <figure id="cChart" class="line"></figure>
+  </div>
+</section>
+
+<div id="tip" role="tooltip"></div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
